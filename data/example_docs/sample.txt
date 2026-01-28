@@ -1,0 +1,3 @@
+Retrieval-Augmented Generation (RAG) improves LLM responses by retrieving
+relevant document chunks before generating the final answer.
+Pinecone is a managed vector database for similarity search.

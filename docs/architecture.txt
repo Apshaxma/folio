@@ -1,0 +1,65 @@
+=========================================================
+        RAG-Based Question Answering System Architecture
+=========================================================
+
+                 +----------------------+
+                 |        User          |
+                 | Uploads Doc + Query  |
+                 +----------+-----------+
+                            |
+                            |
+         Upload PDF/TXT File |
+                            v
+               +---------------------------+
+               |   FastAPI Upload API      |
+               |   POST /upload            |
+               +------------+--------------+
+                            |
+                            | Background Task
+                            v
+        +---------------------------------------------+
+        |         Document Ingestion Pipeline         |
+        |---------------------------------------------|
+        | 1. Extract Text (PDF/TXT)                   |
+        | 2. Chunk Text (300 chars, overlap=50)       |
+        | 3. Generate Embeddings                      |
+        |    (SentenceTransformers)                   |
+        | 4. Store Vectors in Pinecone                |
+        +-------------------+-------------------------+
+                            |
+                            |
+                            v
+              +----------------------------+
+              |     Pinecone Vector DB     |
+              |  Stores Chunk Embeddings   |
+              +-------------+--------------+
+                            |
+                            |
+         User Question      |
+         POST /ask          v
+              +----------------------------+
+              |    Retrieval Component     |
+              |  Similarity Search (Top K) |
+              +-------------+--------------+
+                            |
+                            v
+              +----------------------------+
+              |     Retrieved Chunks       |
+              |  Most Relevant Context     |
+              +-------------+--------------+
+                            |
+                            v
+              +----------------------------+
+              |     Gemini LLM Generator   |
+              |  Context-Grounded Answer   |
+              +-------------+--------------+
+                            |
+                            v
+                 +----------------------+
+                 |   Final Answer API   |
+                 | Returned to User     |
+                 +----------------------+
+
+=========================================================
+   Tech Stack: FastAPI + Pinecone + Gemini + Embeddings
+=========================================================

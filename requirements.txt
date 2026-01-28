@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+sentence-transformers
+google-generativeai
+pinecone-client
+pypdf
+slowapi
+python-dotenv
