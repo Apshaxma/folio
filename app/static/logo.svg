@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+<title id="title">Folio folded folios</title>
+<rect x="1" y="1" width="62" height="62" rx="15" fill="#152b42"/>
+<path fill="#76b6ee" d="m10 17 19 5v30l-19-6z"/>
+<path fill="#eaf4ff" d="m31 22 22-7v30l-22 7z"/>
+<path fill="#cce6fd" d="m14 11 18 5 16-6 6 3-23 8-21-6z"/>
+<path fill="#ff785c" d="m38 20 8-3v17l-4-2-4 5z"/>
+</svg>

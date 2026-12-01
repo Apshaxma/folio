@@ -1,0 +1,25 @@
+[project]
+name = "folio-rag"
+version = "2.0.0"
+requires-python = ">=3.12,<3.14"
+dependencies = ["fastapi>=0.120,<1", "uvicorn>=0.35,<1", "python-multipart>=0.0.20,<1", "pypdf>=6,<8", "defusedxml>=0.7,<1", "httpx>=0.28,<1", "numpy>=2,<3", "pydantic-settings>=2,<3"]
+[project.optional-dependencies]
+semantic = ["onnxruntime>=1.22,<2", "tokenizers>=0.21,<1"]
+[dependency-groups]
+dev = ["pytest>=8,<10","pytest-cov>=6,<8","ruff","mypy","pip-audit","detect-secrets","types-defusedxml","reportlab"]
+[tool.uv]
+package = false
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+check_untyped_defs = true
+files = ["app","evaluation"]
+[[tool.mypy.overrides]]
+module = ["onnxruntime","tokenizers","defusedxml.*","matplotlib","matplotlib.*"]
+ignore_missing_imports = true
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B"]

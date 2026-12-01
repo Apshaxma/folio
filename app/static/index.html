@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light"><title>Folio · Document Intelligence</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to workspace</a>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/static/logo.svg" width="40" height="40" alt=""><span class="wordmark">Folio</span><span class="product">Document intelligence</span></a>
+  <div class="top-actions"><span class="connection" id="connection" role="status">Connecting</span><a class="api-link" href="/docs">API reference</a></div>
+</header>
+<div class="layout">
+  <aside class="rail" aria-label="Document management">
+    <div class="rail-top"><label class="eyebrow" for="collection">Collection</label><button class="icon-btn" type="button" id="new-collection" aria-label="Create collection" title="Create collection">+</button></div>
+    <select id="collection" aria-busy="true"></select>
+    <div id="create-panel" hidden>
+      <form id="create-form" class="create-form"><label for="collection-name">New collection name</label><input id="collection-name" maxlength="48" pattern="[a-z0-9][a-z0-9_-]{0,47}" title="1–48 lowercase letters, digits, underscores, or hyphens. Start with a letter or digit." required autocomplete="off"><div class="actions"><button type="submit" class="primary">Create</button><button type="button" id="cancel-create" class="plain-btn">Cancel</button></div></form>
+    </div>
+    <div class="files-head"><h2>Source library</h2><span class="count" id="doc-count">—</span></div>
+    <ul id="documents" aria-label="Collection documents"></ul>
+    <div class="upload-area" id="drop-zone"><label for="file" class="upload-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M4 14v6h16v-6"/></svg>Add documents</label><input id="file" type="file" accept=".pdf,.docx,.txt,.md,.markdown" multiple><p>PDF, DOCX, TXT or Markdown</p></div>
+    <p class="feedback" id="files-feedback" role="status"></p><details class="system"><summary>System configuration</summary><dl id="system-config"></dl></details>
+  </aside>
+  <main id="main">
+    <div class="intro"><div><p class="crumb"><span class="bookmark"></span>Workspace <span aria-hidden="true">/</span> <span id="current-collection">…</span></p><h1>Reading room</h1></div>
+    <svg class="folios" viewBox="0 0 250 105" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path fill="#9ac1e0" d="m22 64 103-42 101 46-107 35z"/><path fill="#c7dfef" d="m22 56 103-42 101 46-107 35z"/><path fill="#f8fcff" d="m22 46 103-42 101 46-107 35z"/><path fill="none" stroke="#92adc1" d="m64 44 55-22m-44 28 72-29m-57 35 34-14"/><path fill="#e37353" d="m146 61 20-7 22 10-5 2 1 9z"/></g></svg></div>
+    <div class="tabs" role="tablist" aria-label="Workspace view"><button id="ask-tab" role="tab" aria-selected="true" aria-controls="ask-view">Ask a question</button><button id="compare-tab" role="tab" aria-selected="false" aria-controls="compare-view" tabindex="-1">Compare retrieval</button></div>
+    <section id="ask-view" role="tabpanel" aria-labelledby="ask-tab">
+      <form class="composer" id="ask-form"><label for="ask-input">Question</label><textarea id="ask-input" rows="2" maxlength="1500" placeholder="What would you like to find in these documents?" required></textarea><div class="composer-foot"><label class="inline-control">Retrieval<select id="mode"><option value="hybrid">Hybrid</option><option value="dense">Dense</option><option value="reranked">Reranked</option></select></label><label class="inline-control">Provider<select id="provider"><option value="offline">Offline</option><option value="ollama">Ollama</option><option value="gemini">Gemini</option></select></label><button type="submit" class="primary submit" id="ask-submit">Ask question</button></div></form>
+      <p class="feedback" id="ask-feedback" role="status"></p>
+      <div class="section-title"><h2>Conversation</h2><button id="clear" class="text-btn" hidden>Clear history</button></div>
+      <div id="history" aria-live="polite"></div>
+    </section>
+    <section id="compare-view" role="tabpanel" aria-labelledby="compare-tab" hidden>
+      <form class="composer" id="compare-form"><label for="compare-input">Comparison query</label><textarea id="compare-input" rows="2" maxlength="1500" placeholder="Search the same collection with all three pipelines" required></textarea><div class="composer-foot"><span class="hint">Dense · Hybrid · Reranked</span><button class="primary submit" id="compare-submit">Compare results</button></div></form>
+      <p class="feedback" id="compare-feedback" role="status"></p><div id="comparison"></div>
+    </section>
+  </main>
+</div>
+<noscript>This dashboard requires JavaScript. The API is also available at /docs.</noscript>
+</body></html>

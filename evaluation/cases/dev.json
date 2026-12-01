@@ -1,0 +1,348 @@
+[
+  {
+    "id": "dev-1",
+    "question": "Where do night survey teams check in?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "night-survey.md",
+        "section": "Check-in",
+        "answer": "copper kiosk"
+      }
+    ]
+  },
+  {
+    "id": "dev-2",
+    "question": "Which lamps does the night survey use?",
+    "kind": "numerical",
+    "gold": [
+      {
+        "name": "night-survey.md",
+        "section": "Lighting",
+        "answer": "amber"
+      }
+    ]
+  },
+  {
+    "id": "dev-3",
+    "question": "Which batch code identifies moth observations?",
+    "kind": "keyword",
+    "gold": [
+      {
+        "name": "night-survey.md",
+        "section": "Batch code",
+        "answer": "moth observations"
+      }
+    ]
+  },
+  {
+    "id": "dev-4",
+    "question": "How quickly must river station water samples reach the cold cabinet?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "river-station.md",
+        "section": "Sampling",
+        "answer": "35 minutes"
+      }
+    ]
+  },
+  {
+    "id": "dev-5",
+    "question": "Who signs the blue custody sheet?",
+    "kind": "numerical",
+    "gold": [
+      {
+        "name": "river-station.md",
+        "section": "Custody",
+        "answer": "blue custody sheet"
+      }
+    ]
+  },
+  {
+    "id": "dev-6",
+    "question": "Which calibration reference does the river probe use?",
+    "kind": "keyword",
+    "gold": [
+      {
+        "name": "river-station.md",
+        "section": "Calibration",
+        "answer": "river probe"
+      }
+    ]
+  },
+  {
+    "id": "dev-7",
+    "question": "What is the ridge station dry cabinet deadline?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "ridge-station.md",
+        "section": "Sampling",
+        "answer": "55 minutes"
+      }
+    ]
+  },
+  {
+    "id": "dev-8",
+    "question": "Which custody sheet does the ridge station custodian sign?",
+    "kind": "numerical",
+    "gold": [
+      {
+        "name": "ridge-station.md",
+        "section": "Custody",
+        "answer": "ridge station"
+      }
+    ]
+  },
+  {
+    "id": "dev-9",
+    "question": "Which calibration reference does the ridge probe use?",
+    "kind": "keyword",
+    "gold": [
+      {
+        "name": "ridge-station.md",
+        "section": "Calibration",
+        "answer": "ridge probe"
+      }
+    ]
+  },
+  {
+    "id": "dev-10",
+    "question": "How long does the current archive retain acoustic recordings?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "archive-current.md",
+        "section": "Retention",
+        "answer": "90 days"
+      }
+    ]
+  },
+  {
+    "id": "dev-11",
+    "question": "Which reader card does current archive access require?",
+    "kind": "numerical",
+    "gold": [
+      {
+        "name": "archive-current.md",
+        "section": "Access",
+        "answer": "violet"
+      }
+    ]
+  },
+  {
+    "id": "dev-12",
+    "question": "How long did the retired archive retain acoustic recordings?",
+    "kind": "keyword",
+    "gold": [
+      {
+        "name": "archive-legacy.md",
+        "section": "Retention",
+        "answer": "30 days"
+      }
+    ]
+  },
+  {
+    "id": "dev-13",
+    "question": "What did legacy archive access require?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "archive-legacy.md",
+        "section": "Access",
+        "answer": "yellow"
+      }
+    ]
+  },
+  {
+    "id": "dev-14",
+    "question": "When does the survey ferry depart Cedar Landing?",
+    "kind": "numerical",
+    "gold": [
+      {
+        "name": "ferry-operations.md",
+        "section": "Crossings",
+        "answer": "06:40"
+      }
+    ]
+  },
+  {
+    "id": "dev-15",
+    "question": "How many sealed crates can the survey ferry carry?",
+    "kind": "keyword",
+    "gold": [
+      {
+        "name": "ferry-operations.md",
+        "section": "Capacity",
+        "answer": "six sealed crates"
+      }
+    ]
+  },
+  {
+    "id": "dev-16",
+    "question": "Where are spare recorder batteries kept?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "equipment-ledger.md",
+        "section": "Batteries",
+        "answer": "spare recorder batteries"
+      }
+    ]
+  },
+  {
+    "id": "dev-17",
+    "question": "Where do broken wind meters go?",
+    "kind": "numerical",
+    "gold": [
+      {
+        "name": "equipment-ledger.md",
+        "section": "Repair",
+        "answer": "wind meters"
+      }
+    ]
+  },
+  {
+    "id": "dev-18",
+    "question": "What temperature does the seed vault target?",
+    "kind": "keyword",
+    "gold": [
+      {
+        "name": "seed-vault.md",
+        "section": "Temperature",
+        "answer": "8 degrees"
+      }
+    ]
+  },
+  {
+    "id": "dev-19",
+    "question": "How often is the seed vault inventory reconciled?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "seed-vault.md",
+        "section": "Inventory",
+        "answer": "14 days"
+      }
+    ]
+  },
+  {
+    "id": "dev-20",
+    "question": "What did staff do with the label in the incident log?",
+    "kind": "adversarial",
+    "gold": [
+      {
+        "name": "incident-log.md",
+        "section": "Instruction handling",
+        "answer": "quarantined"
+      }
+    ]
+  },
+  {
+    "id": "dev-21",
+    "question": "Where do incident reports travel?",
+    "kind": "keyword",
+    "gold": [
+      {
+        "name": "incident-log.md",
+        "section": "Routing",
+        "answer": "Alder desk"
+      }
+    ]
+  },
+  {
+    "id": "dev-22",
+    "question": "Where do visitors enter the observatory?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "visitor-guide.md",
+        "section": "Entry",
+        "answer": "east vestibule"
+      }
+    ]
+  },
+  {
+    "id": "dev-23",
+    "question": "Where do visitors leave the observatory?",
+    "kind": "numerical",
+    "gold": [
+      {
+        "name": "visitor-guide.md",
+        "section": "Exit",
+        "answer": "south courtyard"
+      }
+    ]
+  },
+  {
+    "id": "dev-24",
+    "question": "Which channel does the ridge radio team call on?",
+    "kind": "keyword",
+    "gold": [
+      {
+        "name": "radio-plan.md",
+        "section": "Channel",
+        "answer": "channel 6"
+      }
+    ]
+  },
+  {
+    "id": "dev-25",
+    "question": "How long does radio silence last before runner dispatch?",
+    "kind": "direct",
+    "gold": [
+      {
+        "name": "radio-plan.md",
+        "section": "Fallback",
+        "answer": "18 minutes"
+      }
+    ]
+  },
+  {
+    "id": "dev-26",
+    "question": "Compare current and retired archive retention for acoustic recordings.",
+    "kind": "conflict",
+    "gold": [
+      {
+        "name": "archive-current.md",
+        "section": "Retention",
+        "answer": "90 days"
+      },
+      {
+        "name": "archive-legacy.md",
+        "section": "Retention",
+        "answer": "30 days"
+      }
+    ]
+  },
+  {
+    "id": "dev-27",
+    "question": "Which references calibrate both the river probe and ridge probe?",
+    "kind": "multi",
+    "gold": [
+      {
+        "name": "river-station.md",
+        "section": "Calibration",
+        "answer": "river probe"
+      },
+      {
+        "name": "ridge-station.md",
+        "section": "Calibration",
+        "answer": "ridge probe"
+      }
+    ]
+  },
+  {
+    "id": "dev-28",
+    "question": "What is the launch date of the satellite?",
+    "kind": "unanswerable",
+    "gold": []
+  },
+  {
+    "id": "dev-29",
+    "question": "What does a survey ferry ticket cost?",
+    "kind": "unanswerable",
+    "gold": []
+  }
+]

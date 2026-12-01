@@ -20,3 +20,11 @@ data/uploads/
 
 # Pinecone logs or temp
 *.log
+
+.venv/
+.runtime/
+.models/
+.coverage*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
