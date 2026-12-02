@@ -2,7 +2,7 @@
 
 # Folio
 
-[![Verify · review branch](https://github.com/Apshaxma/rag-qa-system/actions/workflows/check.yml/badge.svg?branch=codex%2Findependent-audit&event=push)](https://github.com/Apshaxma/rag-qa-system/actions/workflows/check.yml?query=branch%3Acodex%2Findependent-audit)
+[![Verify · main](https://github.com/Apshaxma/rag-qa-system/actions/workflows/check.yml/badge.svg?branch=main&event=push)](https://github.com/Apshaxma/rag-qa-system/actions/workflows/check.yml?query=branch%3Amain)
 
 Folio is a supervised, single-operator prototype for asking questions about local documents. Each answer opens onto the passage it quotes. Upload PDF, DOCX, Markdown or UTF-8 text. The default demo runs without API keys or model downloads.
 
