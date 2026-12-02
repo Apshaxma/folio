@@ -1,5 +1,7 @@
 # Final engineering audit
 
+This audit records the pre-publication review. See the [release checklist](RELEASE_READINESS.md) for the hosted verification.
+
 Local review of upgrade/v2 against baseline 33eee498. Scores are engineering judgments on the specified rubric. Benchmark numbers come from the recorded runs.
 
 |Category|Maximum|Before|After|Evidence and deduction|

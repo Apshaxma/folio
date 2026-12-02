@@ -1,5 +1,7 @@
 # Folio independent engineering audit
 
+This audit records the pre-publication review. See the [release checklist](RELEASE_READINESS.md) for the hosted verification.
+
 **Decision: supervised local demonstration.** The reviewed candidate at `8d06a9e` earns **75/100**. The repaired review branch earns **81/100**. The earlier 82 is the implementation author's judgment. The largest deduction is answer reliability on questions whose wording or requested attribute differs from the source.
 
 |Rubric|Maximum|Candidate|Reviewed release|Evidence and deduction|
