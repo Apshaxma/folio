@@ -249,6 +249,7 @@ def test_provider(corpus, monkeypatch, outcome):
     a = answer(cfg, q, r)
     if outcome in ("valid", "gemini"):
         assert a.answer == claim["text"] and a.status == "answered"
+        assert calls[0]["trust_env"] == (outcome == "gemini")
         payload = calls[0]["json"]
         assert "BANANA" not in str(
             payload.get("systemInstruction", payload.get("messages", [{}])[0])
@@ -326,3 +327,120 @@ def test_cli_seeds_and_rebuilds(tmp_path, monkeypatch):
     srv = Service(Settings(data=tmp_path))
     assert len(srv.store.documents("default")) == 11
     srv.close()
+
+
+@pytest.mark.parametrize("budget", [{"max_documents": 1}, {"max_source_bytes": 11}])
+def test_shared_source_budget(cfg, budget):
+    with TestClient(create_app(cfg.model_copy(update=budget))) as c:
+        c.post("/collections", json={"name": "second"}).raise_for_status()
+        with ThreadPoolExecutor(2) as pool:
+            responses = list(
+                pool.map(
+                    lambda coll: upload(c, "note.txt", b"sample text", coll), ["default", "second"]
+                )
+            )
+        assert sorted(r.status_code for r in responses) == [202, 507]
+        doc = next(r.json() for r in responses if r.status_code == 202)
+        assert upload(c, "copy.txt", b"sample text", doc["collection"]).status_code == 200
+        assert (
+            c.delete(
+                "/documents/" + doc["id"], params={"collection": doc["collection"]}
+            ).status_code
+            == 204
+        )
+        assert upload(c, "new.txt", b"replacement").status_code == 202
+
+
+@pytest.mark.parametrize("budget", [{"max_index_chunks": 1}, {"max_index_bytes": 10}])
+def test_index_budget_survives_restart(cfg, budget):
+    with TestClient(create_app(cfg)) as c:
+        first = wait(c, upload(c, "first.txt", b"first text").json())
+    with TestClient(create_app(cfg.model_copy(update=budget))) as c:
+        blocked = wait(c, upload(c, "next.txt", b"next text").json())
+        assert blocked["status"] == "failed" and blocked["chunks"] == 0
+        assert "Index capacity" in blocked["error"]
+        found = c.post("/retrieve", json={"question": "text"}).json()["evidence"]
+        assert [r["document_id"] for r in found] == [first["id"]]
+        for doc in (first, blocked):
+            assert c.delete("/documents/" + doc["id"]).status_code == 204
+        assert wait(c, upload(c, "retry.txt", b"next text").json())["status"] == "ready"
+
+
+def test_local_documentation_assets(client):
+    from html.parser import HTMLParser
+
+    class Assets(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            fields = dict(attrs)
+            url = (
+                fields.get("src")
+                if tag == "script"
+                else fields.get("href")
+                if tag == "link"
+                else None
+            )
+            if url:
+                assert url.startswith("/") and not url.startswith("//")
+                assert client.get(url).status_code == 200
+                self.urls.append(url)
+
+    for route in ("/docs", "/redoc"):
+        assets = Assets()
+        assets.urls = []
+        response = client.get(route)
+        assert "img-src 'self' data:" in response.headers["content-security-policy"]
+        assets.feed(response.text)
+        assert any(url.endswith(".js") for url in assets.urls)
+
+
+def test_small_files_through_upload_and_restart(cfg):
+    pdf = BytesIO()
+    canvas = Canvas(pdf)
+    canvas.drawString(40, 400, "The kiln card is lilac.")
+    canvas.save()
+    word = BytesIO()
+    with ZipFile(word, "w") as z:
+        z.writestr(
+            "[Content_Types].xml",
+            '<Types><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+        )
+        z.writestr(
+            "word/document.xml",
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:t>The loom receipt is green.</w:t></w:p></w:document>',
+        )
+    files = {
+        "kiln.pdf": (pdf.getvalue(), "lilac"),
+        "loom.docx": (word.getvalue(), "green"),
+        "press.txt": (b"The press receipt is blue.", "blue"),
+        "glaze.md": (b"# Glaze\nThe glaze receipt is amber.", "amber"),
+    }
+    docs = {}
+    with TestClient(create_app(cfg)) as c:
+        for name, (raw, _) in files.items():
+            docs[name] = wait(c, upload(c, name, raw).json())
+            assert docs[name]["status"] == "ready"
+    with TestClient(create_app(cfg)) as c:
+        for name, (_, anchor) in files.items():
+            evidence = c.post(
+                "/retrieve", json={"question": anchor, "document_id": docs[name]["id"]}
+            ).json()["evidence"]
+            assert evidence[0]["name"] == name and anchor in evidence[0]["text"]
+            if name.endswith(".pdf"):
+                assert evidence[0]["page"] == 1
+
+
+def test_parser_diagnostics_are_private(cfg, monkeypatch):
+    import subprocess
+
+    original = subprocess.run
+
+    def inspect(*args, **kwargs):
+        assert "FOLIO_GEMINI_KEY" not in kwargs["env"]
+        assert kwargs["stderr"] == subprocess.DEVNULL
+        return original(*args, **kwargs)
+
+    monkeypatch.setenv("FOLIO_GEMINI_KEY", "fixture")
+    monkeypatch.setattr(subprocess, "run", inspect)
+    with TestClient(create_app(cfg)) as c:
+        result = wait(c, upload(c, "bad.pdf", b"not a PDF").json())
+        assert result["status"] == "failed" and result["error"] == "Invalid PDF header"

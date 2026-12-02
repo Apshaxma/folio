@@ -32,6 +32,16 @@ class Guard:
                     (b"x-request-id", rid.encode()),
                     (b"x-content-type-options", b"nosniff"),
                 ]
+                if scope["path"] in ("/docs", "/redoc"):
+                    msg["headers"].append(
+                        (
+                            b"content-security-policy",
+                            b"default-src 'self'; script-src 'self' 'unsafe-inline'; "
+                            b"style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                            b"font-src 'self' data:; worker-src 'self' blob:; "
+                            b"object-src 'none'; frame-ancestors 'none'",
+                        )
+                    )
                 logging.getLogger("uvicorn.error").info(
                     json.dumps(
                         {

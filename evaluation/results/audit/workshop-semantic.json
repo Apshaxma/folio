@@ -1,0 +1,1018 @@
+{
+  "split": "independent-workshop",
+  "embedding": "minilm",
+  "reranker": "cross-encoder",
+  "models": {
+    "minilm": [
+      "sentence-transformers/all-MiniLM-L6-v2",
+      "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    ],
+    "tinybert": [
+      "cross-encoder/ms-marco-TinyBERT-L2-v2",
+      "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc"
+    ]
+  },
+  "summary": {
+    "dense": {
+      "recall": 1.0,
+      "ndcg": 1.0,
+      "correct": 6,
+      "unknown_abstained": 1,
+      "relevant_excerpts": 10,
+      "mean_ms": 33.63110923125463
+    },
+    "hybrid": {
+      "recall": 1.0,
+      "ndcg": 0.9589921948412731,
+      "correct": 6,
+      "unknown_abstained": 1,
+      "relevant_excerpts": 10,
+      "mean_ms": 34.17101246248841
+    },
+    "reranked": {
+      "recall": 1.0,
+      "ndcg": 0.9589921948412731,
+      "correct": 6,
+      "unknown_abstained": 1,
+      "relevant_excerpts": 10,
+      "mean_ms": 67.87401700029687
+    }
+  },
+  "cases": {
+    "dense": [
+      {
+        "question": "How long is the current Oriole kiln soak?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln soak lasts 47 minutes.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "The retired Oriole kiln soak lasted 62 minutes.",
+            "sources": [
+              "kiln-retired.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "glaze.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 12.545722995128017
+      },
+      {
+        "question": "Which screen shields the Oriole kiln as it cools?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln cools behind a cobalt screen.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "canteen.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 80.03383000323083
+      },
+      {
+        "question": "Compare the current and retired Oriole kiln soak durations.",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The retired Oriole kiln soak lasted 62 minutes.",
+            "sources": [
+              "kiln-retired.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "glaze.md"
+        ],
+        "ranks": [
+          1,
+          2
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 59.21235400455771
+      },
+      {
+        "question": "Where do Alder loom bobbins travel?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "Alder loom bobbins travel in a lilac tin.",
+            "sources": [
+              "loom.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "loom.md",
+          "courier.md",
+          "press.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 24.440403998596594
+      },
+      {
+        "question": "What is the lubrication interval for the weaving machine?",
+        "status": "abstained",
+        "claims": [],
+        "correct": false,
+        "retrieved": [
+          "loom.md",
+          "press.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 19.34233499923721
+      },
+      {
+        "question": "Which seal identifies a Wren press proof?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 49.21856500004651
+      },
+      {
+        "question": "When does the Wren press close?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "The Wren press closes at 17:25.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "Archived Wren press proofs travel in a grey sleeve.",
+            "sources": [
+              "press-archive.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 52.88550200202735
+      },
+      {
+        "question": "What holds archived Wren press proofs?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "Archived Wren press proofs travel in a grey sleeve.",
+            "sources": [
+              "press-archive.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "press-archive.md",
+          "press.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 32.981680997181684
+      },
+      {
+        "question": "How many tiles come from a batch of Cinder glaze?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Cinder glaze batch yields eleven tiles.",
+            "sources": [
+              "glaze.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "glaze.md",
+          "kiln-retired.md",
+          "kiln-current.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 8.783612000115681
+      },
+      {
+        "question": "How much does the Oriole kiln screen cost?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln cools behind a cobalt screen.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-retired.md",
+          "kiln-current.md",
+          "canteen.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 8.512174004863482
+      },
+      {
+        "question": "Who designed the seal on the Wren press proof?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "kiln-retired.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 7.72660700022243
+      },
+      {
+        "question": "What is the Alder loom oil viscosity?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Alder loom receives oil every 19 shifts.",
+            "sources": [
+              "loom.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "loom.md",
+          "glaze.md",
+          "courier.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 21.559601002081763
+      },
+      {
+        "question": "Where do astronomers weigh lunar rocks?",
+        "status": "abstained",
+        "claims": [],
+        "correct": true,
+        "retrieved": [
+          "kiln-retired.md",
+          "courier.md",
+          "glaze.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 59.96203199902084
+      }
+    ],
+    "hybrid": [
+      {
+        "question": "How long is the current Oriole kiln soak?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln soak lasts 47 minutes.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "The retired Oriole kiln soak lasted 62 minutes.",
+            "sources": [
+              "kiln-retired.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "glaze.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 14.20767800300382
+      },
+      {
+        "question": "Which screen shields the Oriole kiln as it cools?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln cools behind a cobalt screen.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "canteen.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 10.825575001945253
+      },
+      {
+        "question": "Compare the current and retired Oriole kiln soak durations.",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The retired Oriole kiln soak lasted 62 minutes.",
+            "sources": [
+              "kiln-retired.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "press.md"
+        ],
+        "ranks": [
+          1,
+          2
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 56.084627998643555
+      },
+      {
+        "question": "Where do Alder loom bobbins travel?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "Alder loom bobbins travel in a lilac tin.",
+            "sources": [
+              "loom.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "loom.md",
+          "courier.md",
+          "press-archive.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 18.817123003827874
+      },
+      {
+        "question": "What is the lubrication interval for the weaving machine?",
+        "status": "abstained",
+        "claims": [],
+        "correct": false,
+        "retrieved": [
+          "press.md",
+          "loom.md",
+          "kiln-retired.md"
+        ],
+        "ranks": [
+          2
+        ],
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "retrieval_ms": 59.45050500304205
+      },
+      {
+        "question": "Which seal identifies a Wren press proof?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 56.58538799616508
+      },
+      {
+        "question": "When does the Wren press close?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "The Wren press closes at 17:25.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "Archived Wren press proofs travel in a grey sleeve.",
+            "sources": [
+              "press-archive.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 40.108738001435995
+      },
+      {
+        "question": "What holds archived Wren press proofs?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "Archived Wren press proofs travel in a grey sleeve.",
+            "sources": [
+              "press-archive.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "press-archive.md",
+          "press.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 58.64909599767998
+      },
+      {
+        "question": "How many tiles come from a batch of Cinder glaze?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Cinder glaze batch yields eleven tiles.",
+            "sources": [
+              "glaze.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "glaze.md",
+          "kiln-current.md",
+          "loom.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 8.735905998037197
+      },
+      {
+        "question": "How much does the Oriole kiln screen cost?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln cools behind a cobalt screen.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-retired.md",
+          "kiln-current.md",
+          "canteen.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 8.598587002779823
+      },
+      {
+        "question": "Who designed the seal on the Wren press proof?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "courier.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 8.021127003303263
+      },
+      {
+        "question": "What is the Alder loom oil viscosity?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Alder loom receives oil every 19 shifts.",
+            "sources": [
+              "loom.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "loom.md",
+          "glaze.md",
+          "canteen.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 31.998814003600273
+      },
+      {
+        "question": "Where do astronomers weigh lunar rocks?",
+        "status": "abstained",
+        "claims": [],
+        "correct": true,
+        "retrieved": [
+          "kiln-retired.md",
+          "courier.md",
+          "glaze.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 72.13999699888518
+      }
+    ],
+    "reranked": [
+      {
+        "question": "How long is the current Oriole kiln soak?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln soak lasts 47 minutes.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "The retired Oriole kiln soak lasted 62 minutes.",
+            "sources": [
+              "kiln-retired.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "press-archive.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 40.49924599530641
+      },
+      {
+        "question": "Which screen shields the Oriole kiln as it cools?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln cools behind a cobalt screen.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "canteen.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 69.10779200552497
+      },
+      {
+        "question": "Compare the current and retired Oriole kiln soak durations.",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The retired Oriole kiln soak lasted 62 minutes.",
+            "sources": [
+              "kiln-retired.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "press-archive.md"
+        ],
+        "ranks": [
+          1,
+          2
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 164.32148199965013
+      },
+      {
+        "question": "Where do Alder loom bobbins travel?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "Alder loom bobbins travel in a lilac tin.",
+            "sources": [
+              "loom.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "loom.md",
+          "press-archive.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 36.36683800141327
+      },
+      {
+        "question": "What is the lubrication interval for the weaving machine?",
+        "status": "abstained",
+        "claims": [],
+        "correct": false,
+        "retrieved": [
+          "loom.md",
+          "glaze.md",
+          "kiln-current.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 67.96580999798607
+      },
+      {
+        "question": "Which seal identifies a Wren press proof?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 60.21193600463448
+      },
+      {
+        "question": "When does the Wren press close?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "Archived Wren press proofs travel in a grey sleeve.",
+            "sources": [
+              "press-archive.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          },
+          {
+            "quote": "The Wren press closes at 17:25.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "press-archive.md",
+          "press.md",
+          "courier.md"
+        ],
+        "ranks": [
+          2
+        ],
+        "recall": 1.0,
+        "ndcg": 0.6309297535714575,
+        "retrieval_ms": 104.44417699909536
+      },
+      {
+        "question": "What holds archived Wren press proofs?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "Archived Wren press proofs travel in a grey sleeve.",
+            "sources": [
+              "press-archive.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "press-archive.md",
+          "press.md",
+          "courier.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 129.8960240019369
+      },
+      {
+        "question": "How many tiles come from a batch of Cinder glaze?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Cinder glaze batch yields eleven tiles.",
+            "sources": [
+              "glaze.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": true,
+        "retrieved": [
+          "glaze.md",
+          "press.md",
+          "press-archive.md"
+        ],
+        "ranks": [
+          1
+        ],
+        "recall": 1.0,
+        "ndcg": 1.0,
+        "retrieval_ms": 32.535025995457545
+      },
+      {
+        "question": "How much does the Oriole kiln screen cost?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Oriole kiln cools behind a cobalt screen.",
+            "sources": [
+              "kiln-current.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "kiln-current.md",
+          "kiln-retired.md",
+          "canteen.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 26.87711299950024
+      },
+      {
+        "question": "Who designed the seal on the Wren press proof?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Wren press proof carries the seal KITE-83.",
+            "sources": [
+              "press.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "courier.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 27.877118001924828
+      },
+      {
+        "question": "What is the Alder loom oil viscosity?",
+        "status": "answered",
+        "claims": [
+          {
+            "quote": "The Alder loom receives oil every 19 shifts.",
+            "sources": [
+              "loom.md"
+            ],
+            "bound": true
+          }
+        ],
+        "correct": false,
+        "retrieved": [
+          "loom.md",
+          "glaze.md",
+          "press.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 33.79838699765969
+      },
+      {
+        "question": "Where do astronomers weigh lunar rocks?",
+        "status": "abstained",
+        "claims": [],
+        "correct": true,
+        "retrieved": [
+          "press.md",
+          "press-archive.md",
+          "glaze.md"
+        ],
+        "ranks": [],
+        "recall": null,
+        "ndcg": null,
+        "retrieval_ms": 88.46127200376941
+      }
+    ]
+  }
+}

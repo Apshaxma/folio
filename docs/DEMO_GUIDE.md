@@ -8,7 +8,7 @@ uv run --no-sync python -m app.cli demo
 uv run --no-sync uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Open http://127.0.0.1:8000. Ask “When does the survey ferry depart Cedar Landing?” Open a source and compare all three rankings. Create another collection, upload a small Markdown file, and watch the receipt reach ready. Delete the document and repeat retrieval. Use /docs for interactive API examples while online and /openapi.json for the machine-readable schema. The application dashboard assets ship locally.
+Open http://127.0.0.1:8000. Ask “When does the survey ferry depart Cedar Landing?” Open a source and compare all three rankings. Create another collection, upload a small Markdown file, and watch the receipt reach ready. Delete the document and repeat retrieval. Use /docs for interactive API examples, including offline and /openapi.json for the machine-readable schema. The application dashboard assets ship locally.
 
 ### Learned retrieval
 
@@ -36,3 +36,9 @@ docker run --rm -p 127.0.0.1:8000:8000 -v folio-data:/srv/folio/.runtime folio:v
 ```
 
 If startup reports a lock, stop the existing process using the same data directory. If source citations are missing on a scanned PDF, supply a document with a text layer. For collection validation, use lower-case letters, digits, hyphen and underscore, up to 48 characters. Changed source bytes create a new document; delete the superseded ID once the replacement reaches ready.
+
+### Demonstrate a limitation
+
+In the default field manuals, ask “What is the seed vault insurance premium?” Compare the returned quotation with the attribute requested. Then show the frozen workshop results in the independent audit, including all three topic-related unknowns. A successful citation click confirms the selected source and character range.
+
+If an upload returns HTTP 507, check the four aggregate limits in .env.example. A failed index-capacity job retains source bytes. Delete that receipt, free capacity and upload again. Keep the data directory private and back it up with the service stopped.

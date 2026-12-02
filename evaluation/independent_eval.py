@@ -6,6 +6,7 @@ import math
 import statistics
 import tempfile
 from pathlib import Path
+from typing import TypedDict
 
 from app.ingestion import Service
 from app.llm import answer
@@ -16,6 +17,12 @@ from scripts.models import MODELS
 
 ROOT = Path(__file__).parent / "independent"
 MODES = ("dense", "hybrid", "reranked")
+
+
+class CitedSentence(TypedDict):
+    quote: str
+    sources: list[str | None]
+    bound: bool
 
 
 def score(srv, case, mode):
@@ -30,7 +37,7 @@ def score(srv, case, mode):
         if any(name == h.name and quote in h.text for name, quote in gold)
     ]
     # Each gold sentence occupies its own single-chunk document in this collection.
-    claims = [
+    claims: list[CitedSentence] = [
         {
             "quote": f.text,
             "sources": [hits[c].name if c in hits else None for c in f.citations],

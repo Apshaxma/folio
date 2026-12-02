@@ -19,6 +19,7 @@ PUBLIC = "id,name,status,id AS job_id,chunks,error,collection,sha256"
 class Store:
     def __init__(self, cfg: Settings, signature: str, rebuild: bool = False):
         cfg.data.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self.cfg = cfg
         self.path = cfg.data / "folio.sqlite3"
         with self.db() as db:
             db.execute("PRAGMA journal_mode=WAL")
@@ -80,6 +81,8 @@ class Store:
             raise Problem(415, "Unsupported document type")
         if not raw:
             raise Problem(422, "Empty document")
+        if len(raw) > self.cfg.upload_bytes:
+            raise Problem(413, "Document too large")
         digest = hashlib.sha256(raw).hexdigest()
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -90,6 +93,11 @@ class Store:
             ).fetchone()
             if row:
                 return dict(row), False
+            count, size = db.execute(
+                "SELECT count(*), coalesce(sum(length(body)),0) FROM docs"
+            ).fetchone()
+            if count >= self.cfg.max_documents or size + len(raw) > self.cfg.max_source_bytes:
+                raise Problem(507, "Source storage limit reached. Remove a document and retry.")
             uid = uuid.uuid4().hex
             db.execute(
                 "INSERT INTO docs(id,collection,name,sha256,body,status) VALUES (?,?,?,?,?,'queued')",

@@ -88,7 +88,9 @@ def remote(cfg: Settings, q: QuestionRequest, sources: list[Evidence]) -> list[C
         raise ValueError("Provider unavailable")
     for attempt in range(2):
         try:
-            resp = httpx.post(url, json=payload, headers=headers, timeout=12)
+            resp = httpx.post(
+                url, json=payload, headers=headers, timeout=12, trust_env=q.provider != "ollama"
+            )
             if resp.status_code in (429, 502, 503, 504) and attempt == 0:
                 continue
             resp.raise_for_status()

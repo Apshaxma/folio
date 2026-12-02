@@ -1,5 +1,7 @@
 # Retrieval and answer evaluation
 
+The tables below record the implementation run. The independent audit reproduced its quality rows, measured warm balanced-order latency, and added a fresh workshop corpus. [Independent results and commands](INDEPENDENT_AUDIT.md)
+
 The 11 field manuals and 58 question variants were authored for this repository. Each of the two splits has 25 single-passage questions, two multi-source questions and two unknowns. Questions are disjoint; most final questions paraphrase development facts from the same documents. This is a held-out **question** test on a small synthetic collection. It gives little evidence about transfer to new corpora. The adversarial case places an instruction-like quotation in an incident record. It tests one narrow behavior.
 
 Before the final runs, the chosen configuration was 80 whitespace units, 10 overlap, Markdown heading boundaries, cosine dense retrieval by default, 24 candidates, RRF constant 60, and reranking depth 12. Dense and hybrid tied on development section-aware nDCG. Reranking gained 0.014 for an additional 79 ms per search. Section boundaries preserve more precise provenance. On the other strategies each document fit inside a single chunk, making them easier targets. The experiment gives no evidence that sentence-aware chunking improves accuracy. Offline defaults use hashed embeddings to eliminate model downloads.

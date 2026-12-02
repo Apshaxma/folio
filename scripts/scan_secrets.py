@@ -23,9 +23,18 @@ for path, hits in report["results"].items():
         line = lines[hit["line_number"] - 1].strip()
         if path == "scripts/models.py" and line in {f'"{rev}",' for rev in revisions}:
             continue
+        if path in {
+            "evaluation/results/audit/warm-latency.json",
+            "evaluation/results/audit/workshop-semantic.json",
+        } and line in {f'"{rev}"' for rev in revisions}:
+            continue
         if (
             path
-            in ("evaluation/results/ollama-initial.json", "evaluation/results/ollama-smoke.json")
+            in (
+                "evaluation/results/ollama-initial.json",
+                "evaluation/results/ollama-smoke.json",
+                "evaluation/results/audit/ollama-candidate.json",
+            )
             and line == f'"digest": "{model_digest}",'
         ):
             continue

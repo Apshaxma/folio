@@ -11,20 +11,24 @@ from defusedxml import ElementTree as ET
 from pypdf import PdfReader
 
 
+class DocumentError(ValueError):
+    """A safe operator-facing parser diagnostic."""
+
+
 def extract(raw: bytes, ext: str, limit: int, pages: int) -> list[dict]:
     parts: list[dict] = []
     if ext == "pdf":
         if not raw.startswith(b"%PDF-"):
-            raise ValueError("Invalid PDF header")
+            raise DocumentError("Invalid PDF header")
         pdf = PdfReader(BytesIO(raw))
         if pdf.is_encrypted or len(pdf.pages) > pages:
-            raise ValueError("Encrypted PDF or page limit exceeded")
+            raise DocumentError("Encrypted PDF or page limit exceeded")
         length = 0
         for i, page in enumerate(pdf.pages, 1):
             s = page.extract_text() or ""
             length += len(s)
             if length > limit:
-                raise ValueError("Text limit exceeded")
+                raise DocumentError("Text limit exceeded")
             parts.append(dict(page=i, text=s))
     elif ext == "docx":
         with zipfile.ZipFile(BytesIO(raw)) as z:
@@ -34,7 +38,7 @@ def extract(raw: bytes, ext: str, limit: int, pages: int) -> list[dict]:
                 or sum(i.file_size for i in entries) > limit * 30
                 or "[Content_Types].xml" not in z.namelist()
             ):
-                raise ValueError("Invalid or oversized DOCX package")
+                raise DocumentError("Invalid or oversized DOCX package")
             types = ET.fromstring(z.read("[Content_Types].xml"))
             if not any(
                 entry.get("PartName") == "/word/document.xml"
@@ -42,11 +46,11 @@ def extract(raw: bytes, ext: str, limit: int, pages: int) -> list[dict]:
                 == "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
                 for entry in types
             ):
-                raise ValueError("Expected a DOCX main document part")
+                raise DocumentError("Expected a DOCX main document part")
             root = ET.fromstring(z.read("word/document.xml"))
             w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
             if root.tag != w + "document":
-                raise ValueError("Invalid Word document")
+                raise DocumentError("Invalid Word document")
             s = "\n\n".join(
                 "".join(n.text or "" for n in p.iter(w + "t")) for p in root.iter(w + "p")
             )
@@ -54,12 +58,12 @@ def extract(raw: bytes, ext: str, limit: int, pages: int) -> list[dict]:
     else:
         s = raw.decode("utf-8-sig")
         if re.search(r"[\x00-\x08\x0b\x0e-\x1f]", s) or raw.startswith((b"%PDF-", b"PK\x03\x04")):
-            raise ValueError("Expected UTF-8 text")
+            raise DocumentError("Expected UTF-8 text")
         parts.append(dict(page=None, text=s))
     if sum(len(p["text"]) for p in parts) > limit:
-        raise ValueError("Text limit exceeded")
+        raise DocumentError("Text limit exceeded")
     if not any(p["text"].strip() for p in parts):
-        raise ValueError("No extractable text; image-only PDFs require OCR")
+        raise DocumentError("No extractable text; image-only PDFs require OCR")
     return parts
 
 
@@ -79,7 +83,8 @@ if __name__ == "__main__":
         )
     except Exception as e:
         print(
-            str(e) if type(e) is ValueError else "Invalid or unsupported document",
-            file=sys.stderr,
+            json.dumps(
+                str(e) if isinstance(e, DocumentError) else "Invalid or unsupported document"
+            ),
         )
         sys.exit(2)

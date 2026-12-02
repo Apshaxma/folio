@@ -18,3 +18,8 @@ jobs:
       - run: uv run --no-sync pip-audit --local
       - run: uv run --no-sync python scripts/scan_secrets.py
       - run: docker build -t folio .
+      - name: Run the offline container and verify a cited answer
+        run: |
+          cid=$(docker run -d --network none folio sh -ec 'python -m app.cli demo && exec python -m uvicorn app.main:app --host 127.0.0.1')
+          trap 'docker rm -f "$cid" > /dev/null' EXIT
+          docker exec "$cid" python scripts/container_smoke.py

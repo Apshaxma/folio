@@ -1,0 +1,58 @@
+{
+  "offline-original": {
+    "dense": {
+      "pass": 25,
+      "unknown": 1
+    },
+    "hybrid": {
+      "pass": 25,
+      "unknown": 1
+    },
+    "reranked": {
+      "pass": 25,
+      "unknown": 1
+    }
+  },
+  "offline-weighted": {
+    "dense": {
+      "pass": 25,
+      "unknown": 2
+    },
+    "hybrid": {
+      "pass": 24,
+      "unknown": 2
+    },
+    "reranked": {
+      "pass": 24,
+      "unknown": 2
+    }
+  },
+  "semantic-original": {
+    "dense": {
+      "pass": 25,
+      "unknown": 1
+    },
+    "hybrid": {
+      "pass": 25,
+      "unknown": 1
+    },
+    "reranked": {
+      "pass": 25,
+      "unknown": 1
+    }
+  },
+  "semantic-weighted": {
+    "dense": {
+      "pass": 24,
+      "unknown": 2
+    },
+    "hybrid": {
+      "pass": 24,
+      "unknown": 2
+    },
+    "reranked": {
+      "pass": 24,
+      "unknown": 2
+    }
+  }
+}

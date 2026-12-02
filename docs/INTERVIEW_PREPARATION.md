@@ -24,3 +24,7 @@
 |2:20–3:10|Compare dense, hybrid and reranked retrieval. Explain cosine, RRF and the cost of scoring pairs.|
 |3:10–4:00|Ask a clearly unrelated question, then delete the uploaded document and repeat retrieval. Explain why a topic-related unknown can still fool the heuristic.|
 |4:00–5:00|Show the held-out chart and a failed question. Explain why the release decision is limited to a supervised demonstration.|
+
+**What changed your release recommendation?** On eight unseen workshop cards, learned dense retrieval placed all required sources in the top three for all nine answerable questions. The offline selector still gave the oil-change interval when asked for viscosity. Show the source and explain why the project is suitable for supervised document inspection.
+
+**Which change did you reject?** Inverse sentence-frequency weighting caught the ferry price unknown on development. Learned dense answer passes dropped from 25/29 to 24/29. The preregistered rule protected answer coverage, so the release retains the original selector.

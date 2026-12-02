@@ -60,15 +60,16 @@ class Service:
                     str(self.cfg.max_pages),
                 ],
                 input=body,
-                capture_output=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                env={"PYTHONIOENCODING": "utf-8"},
                 timeout=15,
             )
             if run.returncode:
-                raise ValueError(
-                    run.stderr.decode(errors="replace").strip().splitlines()[-1][:160]
-                    if run.stderr.strip()
-                    else "Parser resource limit exceeded"
-                )
+                message = "Parser failed or exceeded its resource limit"
+                if run.returncode == 2 and run.stdout:
+                    message = json.loads(run.stdout)
+                raise ValueError(message)
             pieces = chunk(json.loads(run.stdout), self.cfg)
             if not pieces or len(pieces) > 4000:
                 raise ValueError("Invalid chunk count")
@@ -77,6 +78,15 @@ class Service:
                 db.execute("BEGIN IMMEDIATE")
                 if not db.execute("SELECT 1 FROM docs WHERE id=?", (uid,)).fetchone():
                     return True
+                count, text_bytes = db.execute(
+                    "SELECT count(*), coalesce(sum(length(CAST(text AS BLOB))),0) FROM chunks"
+                ).fetchone()
+                if (
+                    count + len(pieces) > self.cfg.max_index_chunks
+                    or text_bytes + sum(len(p["text"].encode("utf-8")) for p in pieces)
+                    > self.cfg.max_index_bytes
+                ):
+                    raise ValueError("Index capacity reached. Remove a document and retry.")
                 db.executemany(
                     "INSERT INTO chunks VALUES (?,?,?,?,?,?,?,?)",
                     [

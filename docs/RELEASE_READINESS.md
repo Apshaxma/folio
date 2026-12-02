@@ -1,9 +1,14 @@
 # Release decision
 
-**Approve a supervised, local portfolio demonstration. Hold a public service release.**
+**Approve a supervised local portfolio demonstration. Hold public deployment.** The service is useful for inspecting retrieved evidence across three ranking modes. On eight fresh workshop documents, the learned dense search found all required passages. The offline answerer passed six of thirteen strict checks and answered all three topic-related unknowns incorrectly.
 
-The owner can reproduce an offline demo, inspect source locations, delete indexed data, compare learned rankers on CPU and explain failures with recorded per-question outputs. Lock-based installation, the Docker image, tests and browser flow were exercised locally.
+|Gate|Evidence and disposition|
+|---|---|
+|Install and start|Python 3.12.15, frozen dependency lock, clean runtime environment, 11 ready demo documents. The default needs no model download or provider key after installation.|
+|Application|37 tests passed, 91% statement coverage. Ruff and mypy passed. Headless-browser checks covered upload, citation expansion, comparison, deletion and mobile width.|
+|Container|Digest-pinned base, hash-locked wheels, UID 10001. The built image indexed the corpus and returned the cited ferry departure over internal loopback with external networking disabled.|
+|Security|Source and index admission limits, local documentation assets, direct loopback generation and parser diagnostic isolation are in place. The advisory and tracked-content scan outcomes and limits are in the independent audit.|
+|Hosted workflow|Actionlint passed locally. The workflow installs the lock, checks types and lint, runs tests, evaluates the offline development split, scans, builds the image and checks a cited response. GitHub has no run for the unpublished review head.|
+|Publication|Owner approval is required to push the review branch and open its draft PR against main. Hosted CI verification follows publication. Merge, public deployment and assignment of a project license are separate owner decisions.|
 
-For a portfolio walkthrough, start with DEMO_GUIDE.md. Show both a successful answer and a case that retrieved all necessary evidence but failed answer grading. Use the declared model and split when citing any score. The four-case local Ollama run did not meet the answer-quality criterion, so the extractive provider remains the demonstration default.
-
-Before promoting the project to a hosted service, establish access control and resource budgets, verify isolation with actual principals, run the hosted CI workflow, smoke-test any enabled cloud adapters with authorized test data, and grade representative external documents independently. Treat every final-set result here as a consumed evaluation.
+For a walkthrough, open the [demo guide](DEMO_GUIDE.md). For scoring, results, failure cases and reproducibility, read the [independent audit](INDEPENDENT_AUDIT.md).

@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi_offline import FastAPIOffline
 from starlette.exceptions import HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
@@ -42,11 +43,12 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         finally:
             service.close()
 
-    api = FastAPI(
+    api = FastAPIOffline(
+        swagger_ui_parameters={"validatorUrl": None},
         title="Folio · Document Intelligence",
         version="2.0",
         lifespan=lifespan,
-        responses={code: {"model": ApiError} for code in (403, 404, 409, 413, 415, 422, 429, 503)},
+        responses={code: {"model": ApiError} for code in (403, 404, 409, 413, 415, 422, 429, 503, 507)},
     )
     api.add_middleware(Guard, cfg=cfg)
     api.add_middleware(

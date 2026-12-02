@@ -32,6 +32,12 @@ defusedxml==0.7.1 \
 fastapi==0.165.0 \
     --hash=sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b \
     --hash=sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab
+    # via
+    #   fastapi-offline
+    #   folio-rag
+fastapi-offline==1.7.7 \
+    --hash=sha256:60c8399fd7d3e3b01510e14468709e3dea1a0e773ef920372d057392d736a1f9 \
+    --hash=sha256:aeeabe67dd40f867ab0fe64dd8de742949e36ba5f3ac6aeb055baef274ed91d0
     # via folio-rag
 h11==0.16.0 \
     --hash=sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1 \

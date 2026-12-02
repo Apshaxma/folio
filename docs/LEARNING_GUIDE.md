@@ -43,3 +43,7 @@ The tests create temporary databases and inspect actual routes. The provider tes
 3. Change a mock model response to cite a different passage with the same sentence. Explain which validations pass and why an evaluator may still reject the claim.
 4. Write a test that deletes a document while encoding is paused. Make the pause deterministic with a threading event.
 5. Implement a FAISS flat index on a separate branch and compare its nearest neighbors against SQLite exact search before trying any approximate index.
+
+## Trace a failure on fresh documents
+
+Open evaluation/independent/cases.json and find the loom viscosity question. Compare it with the matching row in evaluation/results/audit/workshop-semantic.json. The returned maintenance interval is a true quote. Identify the missing property. Then calculate the dense top-three excerpt precision across the nine answerable questions by dividing ten relevant hits by 27 returned excerpts. Explain how all ten targets can be present while 17 returned excerpts are distractors.
