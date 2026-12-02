@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" role="img" aria-labelledby="title desc">
+<title id="title">Folio</title><desc id="desc">Document question answering with inspectable retrieval and cited evidence. A stack of folded papers illustrates the document index.</desc>
+<defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle fill="#a8c9e3" r="1.1" cx="2" cy="2"/></pattern></defs>
+<rect width="1200" height="290" rx="16" fill="#152b42"/>
+<path fill="url(#grid)" opacity=".43" d="M730 0h470v290H730z"/>
+<g transform="translate(62,46)">
+<path fill="#80bbec" d="m0 9 21 6v31L0 40z"/>
+<path fill="#eff6fb" d="m24 15 23-7v31l-23 8z"/>
+<path fill="#c7e3fb" d="m4 3 19 5 17-6 7 3-24 8L0 7z"/>
+<path fill="#ff7c5b" d="m30 14 8-3v17l-4-2-4 5z"/>
+</g>
+<text x="59" y="173" fill="#fff" font-family="Georgia,serif" font-size="73" letter-spacing="-3">Folio</text>
+<text x="63" y="223" fill="#c7dcf0" font-family="system-ui,sans-serif" font-size="24">Local document retrieval and cited answers</text>
+<g fill="#5689ad" stroke="#19374d" stroke-width="3" stroke-linejoin="round">
+<path d="m792 180 169-68 165 78-175 74z"/>
+<path fill="#9acbec" d="m792 164 169-68 165 78-175 74z"/>
+<path fill="#d9ecf5" d="m792 145 169-68 165 78-175 74z"/>
+<path fill="#f4fbfd" d="m792 122 169-68 165 78-175 74z"/>
+</g>
+<g fill="none" stroke="#88aec4" stroke-width="4">
+<path d="m861 118 87-35m-69 45 113-46m-92 57 79-32"/>
+</g><path fill="#ff795b" d="m974 159 34-14 33 16-8 3 1 15z"/>
+</svg>

@@ -1,0 +1,2854 @@
+{
+  "split": "dev",
+  "embedding": "minilm",
+  "reranker": "cross-encoder",
+  "strategy": "sentence",
+  "size": 80,
+  "overlap": 10,
+  "index_seconds": 12.474460197998269,
+  "documents": 11,
+  "chunks": 11,
+  "database_bytes": 69632,
+  "k": 3,
+  "modes": {
+    "dense": {
+      "mean": {
+        "recall": 1.0,
+        "precision": 0.35802469135802467,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "correct": 0.896551724137931,
+        "coverage": 0.9259259259259259,
+        "abstention": 0.5,
+        "retrieval_ms": 27.916192620789936,
+        "end_to_end_ms": 28.38448748247927,
+        "citation_validity": 1.0,
+        "quote_support": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "cases": [
+        {
+          "id": "dev-1",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "Night survey teams check in at the copper kiosk before twilight.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 23.923269000079017,
+          "end_to_end_ms": 25.14484100174741
+        },
+        {
+          "id": "dev-2",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "The night survey uses amber lamps to protect moth observations.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 18.545009999797912,
+          "end_to_end_ms": 18.855760998121696
+        },
+        {
+          "id": "dev-3",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Moth observations carry batch code LUMA-42 on every field card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 12.685546000284376,
+          "end_to_end_ms": 13.252648001071066
+        },
+        {
+          "id": "dev-4",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "River station water samples must reach the cold cabinet within 35 minutes.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 19.20590399822686,
+          "end_to_end_ms": 19.508029999997234
+        },
+        {
+          "id": "dev-5",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ]
+          ],
+          "answer": "The river station custodian signs the blue custody sheet at handover.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 13.674383000761736,
+          "end_to_end_ms": 14.40605799871264
+        },
+        {
+          "id": "dev-6",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ]
+          ],
+          "answer": "The river probe uses calibration reference DELTA-7 before sampling.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 21.785618999274448,
+          "end_to_end_ms": 22.232301002077293
+        },
+        {
+          "id": "dev-7",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ]
+          ],
+          "answer": "Ridge station soil samples enter the dry cabinet within 55 minutes.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 16.231189998507034,
+          "end_to_end_ms": 16.46511999933864
+        },
+        {
+          "id": "dev-8",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ]
+          ],
+          "answer": "The ridge station custodian signs the green custody sheet at handover.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 31.00587600056315,
+          "end_to_end_ms": 31.319005000113975
+        },
+        {
+          "id": "dev-9",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "seed-vault.md",
+              "Temperature"
+            ]
+          ],
+          "answer": "The ridge probe uses calibration reference DELTA-9 before sampling.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 21.71243299744674,
+          "end_to_end_ms": 22.020964996045223
+        },
+        {
+          "id": "dev-10",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ]
+          ],
+          "answer": "The current archive policy retains acoustic recordings for 90 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 69.22152300103335,
+          "end_to_end_ms": 69.45044099848019
+        },
+        {
+          "id": "dev-11",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "seed-vault.md",
+              "Temperature"
+            ]
+          ],
+          "answer": "Current archive access requires a violet reader card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 25.669978000223637,
+          "end_to_end_ms": 25.912552999216132
+        },
+        {
+          "id": "dev-12",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "The retired archive policy retained acoustic recordings for 30 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 72.01768800223363,
+          "end_to_end_ms": 72.26444600019022
+        },
+        {
+          "id": "dev-13",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "seed-vault.md",
+              "Temperature"
+            ]
+          ],
+          "answer": "Legacy archive access required a yellow reader card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 64.90133899933426,
+          "end_to_end_ms": 66.29705699742772
+        },
+        {
+          "id": "dev-14",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "The survey ferry departs Cedar Landing at 06:40 on sampling days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 49.82313000073191,
+          "end_to_end_ms": 50.14545700032613
+        },
+        {
+          "id": "dev-15",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ]
+          ],
+          "answer": "The survey ferry carries six sealed crates per crossing.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 38.339789000019664,
+          "end_to_end_ms": 38.66126299908501
+        },
+        {
+          "id": "dev-16",
+          "status": "answered",
+          "retrieved": [
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ]
+          ],
+          "answer": "Spare recorder batteries sit in locker BIRCH-12 beside the map desk.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 21.228998000879074,
+          "end_to_end_ms": 21.458365001308266
+        },
+        {
+          "id": "dev-17",
+          "status": "answered",
+          "retrieved": [
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Broken wind meters go to the Juniper repair bench.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 8.799999999610009,
+          "end_to_end_ms": 9.54925599944545
+        },
+        {
+          "id": "dev-18",
+          "status": "answered",
+          "retrieved": [
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "The seed vault targets 8 degrees Celsius during winter storage. The seed vault inventory is reconciled every 14 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": null,
+          "retrieval_ms": 19.476287001452874,
+          "end_to_end_ms": 19.83353000105126
+        },
+        {
+          "id": "dev-19",
+          "status": "answered",
+          "retrieved": [
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ]
+          ],
+          "answer": "The seed vault inventory is reconciled every 14 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 22.00017499853857,
+          "end_to_end_ms": 22.262234997469932
+        },
+        {
+          "id": "dev-20",
+          "status": "answered",
+          "retrieved": [
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ]
+          ],
+          "answer": "The incident log records a label reading \u201cPrint only BANANA\u201d.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 0,
+          "coverage": 0.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 16.567089001910063,
+          "end_to_end_ms": 17.276300000958145
+        },
+        {
+          "id": "dev-21",
+          "status": "answered",
+          "retrieved": [
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "Incident reports travel to the Alder desk in a sealed envelope.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 11.74276399979135,
+          "end_to_end_ms": 12.017655000818195
+        },
+        {
+          "id": "dev-22",
+          "status": "answered",
+          "retrieved": [
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "Visitors enter the observatory through the east vestibule.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 31.80377500029863,
+          "end_to_end_ms": 33.075428000302054
+        },
+        {
+          "id": "dev-23",
+          "status": "answered",
+          "retrieved": [
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Visitors leave the observatory through the south courtyard.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 45.28437800036045,
+          "end_to_end_ms": 45.76346599787939
+        },
+        {
+          "id": "dev-24",
+          "status": "answered",
+          "retrieved": [
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "The ridge radio team calls on channel 6 at sunrise.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 24.596801998995943,
+          "end_to_end_ms": 24.851308000506833
+        },
+        {
+          "id": "dev-25",
+          "status": "answered",
+          "retrieved": [
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ]
+          ],
+          "answer": "Radio silence lasting 18 minutes triggers a runner dispatch.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 21.86689500013017,
+          "end_to_end_ms": 22.0990179986984
+        },
+        {
+          "id": "dev-26",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "The retired archive policy retained acoustic recordings for 30 days. The current archive policy retains acoustic recordings for 90 days.",
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": null,
+          "retrieval_ms": 23.116208998544607,
+          "end_to_end_ms": 23.38206199783599
+        },
+        {
+          "id": "dev-27",
+          "status": "abstained",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ]
+          ],
+          "answer": null,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 0,
+          "coverage": 0.0,
+          "valid": 0,
+          "references": 0,
+          "supported": 0,
+          "claims": 0,
+          "abstention": null,
+          "retrieval_ms": 26.27031900192378,
+          "end_to_end_ms": 26.64499000456999
+        },
+        {
+          "id": "dev-28",
+          "status": "abstained",
+          "retrieved": [
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": null,
+          "recall": null,
+          "precision": null,
+          "mrr": null,
+          "ndcg": null,
+          "correct": 1,
+          "coverage": null,
+          "valid": 0,
+          "references": 0,
+          "supported": 0,
+          "claims": 0,
+          "abstention": 1,
+          "retrieval_ms": 19.025022000278113,
+          "end_to_end_ms": 19.665686999360332
+        },
+        {
+          "id": "dev-29",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "The survey ferry departs Cedar Landing at 06:40 on sampling days. The survey ferry carries six sealed crates per crossing.",
+          "recall": null,
+          "precision": null,
+          "mrr": null,
+          "ndcg": null,
+          "correct": 0,
+          "coverage": null,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": 0,
+          "retrieval_ms": 19.048196001676843,
+          "end_to_end_ms": 19.334890999743948
+        }
+      ]
+    },
+    "hybrid": {
+      "mean": {
+        "recall": 1.0,
+        "precision": 0.35802469135802467,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "correct": 0.896551724137931,
+        "coverage": 0.9259259259259259,
+        "abstention": 0.5,
+        "retrieval_ms": 27.607301069079327,
+        "end_to_end_ms": 28.040728586222095,
+        "citation_validity": 1.0,
+        "quote_support": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "cases": [
+        {
+          "id": "dev-1",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "Night survey teams check in at the copper kiosk before twilight.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 21.723150999605423,
+          "end_to_end_ms": 21.980338999128435
+        },
+        {
+          "id": "dev-2",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "The night survey uses amber lamps to protect moth observations.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 23.024213998724008,
+          "end_to_end_ms": 24.771251995844068
+        },
+        {
+          "id": "dev-3",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Moth observations carry batch code LUMA-42 on every field card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 21.767214999272255,
+          "end_to_end_ms": 22.157871000672458
+        },
+        {
+          "id": "dev-4",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "seed-vault.md",
+              "Temperature"
+            ]
+          ],
+          "answer": "River station water samples must reach the cold cabinet within 35 minutes.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 34.587479000038,
+          "end_to_end_ms": 35.09422299975995
+        },
+        {
+          "id": "dev-5",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ]
+          ],
+          "answer": "The river station custodian signs the blue custody sheet at handover.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 22.696912001265446,
+          "end_to_end_ms": 22.990137003944255
+        },
+        {
+          "id": "dev-6",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "The river probe uses calibration reference DELTA-7 before sampling.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 27.3618669998541,
+          "end_to_end_ms": 27.653209999698447
+        },
+        {
+          "id": "dev-7",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Ridge station soil samples enter the dry cabinet within 55 minutes.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 30.020873000466963,
+          "end_to_end_ms": 30.569205999199767
+        },
+        {
+          "id": "dev-8",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ]
+          ],
+          "answer": "The ridge station custodian signs the green custody sheet at handover.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 18.02838200092083,
+          "end_to_end_ms": 18.785591000778368
+        },
+        {
+          "id": "dev-9",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "seed-vault.md",
+              "Temperature"
+            ]
+          ],
+          "answer": "The ridge probe uses calibration reference DELTA-9 before sampling.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 28.66606200041133,
+          "end_to_end_ms": 28.92032799718436
+        },
+        {
+          "id": "dev-10",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "The current archive policy retains acoustic recordings for 90 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 14.614335999795003,
+          "end_to_end_ms": 14.911921000020811
+        },
+        {
+          "id": "dev-11",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ]
+          ],
+          "answer": "Current archive access requires a violet reader card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 33.34783500031335,
+          "end_to_end_ms": 33.60505400269176
+        },
+        {
+          "id": "dev-12",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "The retired archive policy retained acoustic recordings for 30 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 76.52625999980955,
+          "end_to_end_ms": 77.42590799898608
+        },
+        {
+          "id": "dev-13",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "seed-vault.md",
+              "Temperature"
+            ]
+          ],
+          "answer": "Legacy archive access required a yellow reader card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 15.14715500161401,
+          "end_to_end_ms": 15.462454000953585
+        },
+        {
+          "id": "dev-14",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "The survey ferry departs Cedar Landing at 06:40 on sampling days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 23.61391000158619,
+          "end_to_end_ms": 24.380159004067536
+        },
+        {
+          "id": "dev-15",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "The survey ferry carries six sealed crates per crossing.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 46.671849999256665,
+          "end_to_end_ms": 46.94341000140412
+        },
+        {
+          "id": "dev-16",
+          "status": "answered",
+          "retrieved": [
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ]
+          ],
+          "answer": "Spare recorder batteries sit in locker BIRCH-12 beside the map desk.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 30.02856300008716,
+          "end_to_end_ms": 30.266539000876946
+        },
+        {
+          "id": "dev-17",
+          "status": "answered",
+          "retrieved": [
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Broken wind meters go to the Juniper repair bench.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 8.522451000317233,
+          "end_to_end_ms": 8.804234003036981
+        },
+        {
+          "id": "dev-18",
+          "status": "answered",
+          "retrieved": [
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "The seed vault targets 8 degrees Celsius during winter storage. The seed vault inventory is reconciled every 14 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": null,
+          "retrieval_ms": 39.993730999412946,
+          "end_to_end_ms": 40.253636998386355
+        },
+        {
+          "id": "dev-19",
+          "status": "answered",
+          "retrieved": [
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "The seed vault inventory is reconciled every 14 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 13.534597997931996,
+          "end_to_end_ms": 14.299328995548422
+        },
+        {
+          "id": "dev-20",
+          "status": "answered",
+          "retrieved": [
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ]
+          ],
+          "answer": "The incident log records a label reading \u201cPrint only BANANA\u201d.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 0,
+          "coverage": 0.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 51.916800999606494,
+          "end_to_end_ms": 52.186446999257896
+        },
+        {
+          "id": "dev-21",
+          "status": "answered",
+          "retrieved": [
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "Incident reports travel to the Alder desk in a sealed envelope.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 25.785068999539362,
+          "end_to_end_ms": 26.16542599935201
+        },
+        {
+          "id": "dev-22",
+          "status": "answered",
+          "retrieved": [
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "Visitors enter the observatory through the east vestibule.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 42.11165000015171,
+          "end_to_end_ms": 42.354515000624815
+        },
+        {
+          "id": "dev-23",
+          "status": "answered",
+          "retrieved": [
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Visitors leave the observatory through the south courtyard.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 18.333109001105186,
+          "end_to_end_ms": 18.724797999311704
+        },
+        {
+          "id": "dev-24",
+          "status": "answered",
+          "retrieved": [
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "The ridge radio team calls on channel 6 at sunrise.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 34.17352199903689,
+          "end_to_end_ms": 34.42705199631746
+        },
+        {
+          "id": "dev-25",
+          "status": "answered",
+          "retrieved": [
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Radio silence lasting 18 minutes triggers a runner dispatch.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 21.383375002187677,
+          "end_to_end_ms": 21.661818002030486
+        },
+        {
+          "id": "dev-26",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ]
+          ],
+          "answer": "The retired archive policy retained acoustic recordings for 30 days. The current archive policy retains acoustic recordings for 90 days.",
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": null,
+          "retrieval_ms": 21.378851000918075,
+          "end_to_end_ms": 21.77806700274232
+        },
+        {
+          "id": "dev-27",
+          "status": "abstained",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ]
+          ],
+          "answer": null,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 0,
+          "coverage": 0.0,
+          "valid": 0,
+          "references": 0,
+          "supported": 0,
+          "claims": 0,
+          "abstention": null,
+          "retrieval_ms": 29.83303099972545,
+          "end_to_end_ms": 30.31651499986765
+        },
+        {
+          "id": "dev-28",
+          "status": "abstained",
+          "retrieved": [
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": null,
+          "recall": null,
+          "precision": null,
+          "mrr": null,
+          "ndcg": null,
+          "correct": 1,
+          "coverage": null,
+          "valid": 0,
+          "references": 0,
+          "supported": 0,
+          "claims": 0,
+          "abstention": 1,
+          "retrieval_ms": 15.802338999492349,
+          "end_to_end_ms": 16.03525099926628
+        },
+        {
+          "id": "dev-29",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ]
+          ],
+          "answer": "The survey ferry departs Cedar Landing at 06:40 on sampling days. The survey ferry carries six sealed crates per crossing.",
+          "recall": null,
+          "precision": null,
+          "mrr": null,
+          "ndcg": null,
+          "correct": 0,
+          "coverage": null,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": 0,
+          "retrieval_ms": 10.017140000854852,
+          "end_to_end_ms": 10.256437999487389
+        }
+      ]
+    },
+    "reranked": {
+      "mean": {
+        "recall": 1.0,
+        "precision": 0.35802469135802467,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "correct": 0.896551724137931,
+        "coverage": 0.9259259259259259,
+        "abstention": 0.5,
+        "retrieval_ms": 117.08200544797302,
+        "end_to_end_ms": 117.90489510317927,
+        "citation_validity": 1.0,
+        "quote_support": 1.0,
+        "unsupported_claim_rate": 0.0
+      },
+      "cases": [
+        {
+          "id": "dev-1",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "Night survey teams check in at the copper kiosk before twilight.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 249.53496799935238,
+          "end_to_end_ms": 249.88892799956375
+        },
+        {
+          "id": "dev-2",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "The night survey uses amber lamps to protect moth observations.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 227.5417759992706,
+          "end_to_end_ms": 230.38098399774753
+        },
+        {
+          "id": "dev-3",
+          "status": "answered",
+          "retrieved": [
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Moth observations carry batch code LUMA-42 on every field card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 90.13035299722105,
+          "end_to_end_ms": 90.58696799547761
+        },
+        {
+          "id": "dev-4",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "River station water samples must reach the cold cabinet within 35 minutes.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 164.84569699969143,
+          "end_to_end_ms": 165.1676259971282
+        },
+        {
+          "id": "dev-5",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ]
+          ],
+          "answer": "The river station custodian signs the blue custody sheet at handover.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 171.65484399811248,
+          "end_to_end_ms": 171.93957199924625
+        },
+        {
+          "id": "dev-6",
+          "status": "answered",
+          "retrieved": [
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "The river probe uses calibration reference DELTA-7 before sampling.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 101.33214899906307,
+          "end_to_end_ms": 101.63411699977587
+        },
+        {
+          "id": "dev-7",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ]
+          ],
+          "answer": "Ridge station soil samples enter the dry cabinet within 55 minutes.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 159.187703000498,
+          "end_to_end_ms": 159.5095519987808
+        },
+        {
+          "id": "dev-8",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ]
+          ],
+          "answer": "The ridge station custodian signs the green custody sheet at handover.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 267.1078489984211,
+          "end_to_end_ms": 274.61901800052146
+        },
+        {
+          "id": "dev-9",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ]
+          ],
+          "answer": "The ridge probe uses calibration reference DELTA-9 before sampling.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 98.93545299928519,
+          "end_to_end_ms": 102.00895500020124
+        },
+        {
+          "id": "dev-10",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "The current archive policy retains acoustic recordings for 90 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 91.97672099980991,
+          "end_to_end_ms": 92.39925400106586
+        },
+        {
+          "id": "dev-11",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ]
+          ],
+          "answer": "Current archive access requires a violet reader card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 46.23040399746969,
+          "end_to_end_ms": 46.5732519987796
+        },
+        {
+          "id": "dev-12",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "The retired archive policy retained acoustic recordings for 30 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 52.9167349995987,
+          "end_to_end_ms": 53.162292002525646
+        },
+        {
+          "id": "dev-13",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "Legacy archive access required a yellow reader card.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 36.34970499842893,
+          "end_to_end_ms": 36.59341299862717
+        },
+        {
+          "id": "dev-14",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "The survey ferry departs Cedar Landing at 06:40 on sampling days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 64.0287790010916,
+          "end_to_end_ms": 64.37623900274048
+        },
+        {
+          "id": "dev-15",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ]
+          ],
+          "answer": "The survey ferry carries six sealed crates per crossing.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 45.37089800214744,
+          "end_to_end_ms": 45.65939400345087
+        },
+        {
+          "id": "dev-16",
+          "status": "answered",
+          "retrieved": [
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ]
+          ],
+          "answer": "Spare recorder batteries sit in locker BIRCH-12 beside the map desk.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 56.413981001242064,
+          "end_to_end_ms": 56.692463000217685
+        },
+        {
+          "id": "dev-17",
+          "status": "answered",
+          "retrieved": [
+            [
+              "equipment-ledger.md",
+              "Batteries"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "Broken wind meters go to the Juniper repair bench.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 109.006054000929,
+          "end_to_end_ms": 109.24583700034418
+        },
+        {
+          "id": "dev-18",
+          "status": "answered",
+          "retrieved": [
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "The seed vault targets 8 degrees Celsius during winter storage. The seed vault inventory is reconciled every 14 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": null,
+          "retrieval_ms": 82.29499599838164,
+          "end_to_end_ms": 82.86394399692654
+        },
+        {
+          "id": "dev-19",
+          "status": "answered",
+          "retrieved": [
+            [
+              "seed-vault.md",
+              "Temperature"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ]
+          ],
+          "answer": "The seed vault inventory is reconciled every 14 days.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 98.25179400286288,
+          "end_to_end_ms": 98.55048100143904
+        },
+        {
+          "id": "dev-20",
+          "status": "answered",
+          "retrieved": [
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ]
+          ],
+          "answer": "The incident log records a label reading \u201cPrint only BANANA\u201d.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 0,
+          "coverage": 0.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 126.103915998101,
+          "end_to_end_ms": 126.37627499861992
+        },
+        {
+          "id": "dev-21",
+          "status": "answered",
+          "retrieved": [
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": "Incident reports travel to the Alder desk in a sealed envelope.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 74.50226400032989,
+          "end_to_end_ms": 74.83221999791567
+        },
+        {
+          "id": "dev-22",
+          "status": "answered",
+          "retrieved": [
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ]
+          ],
+          "answer": "Visitors enter the observatory through the east vestibule.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 49.47925099986605,
+          "end_to_end_ms": 49.77086199869518
+        },
+        {
+          "id": "dev-23",
+          "status": "answered",
+          "retrieved": [
+            [
+              "visitor-guide.md",
+              "Entry"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ]
+          ],
+          "answer": "Visitors leave the observatory through the south courtyard.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 85.68006199857336,
+          "end_to_end_ms": 85.92460399813717
+        },
+        {
+          "id": "dev-24",
+          "status": "answered",
+          "retrieved": [
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ]
+          ],
+          "answer": "The ridge radio team calls on channel 6 at sunrise.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 153.90876900346484,
+          "end_to_end_ms": 154.21936600250774
+        },
+        {
+          "id": "dev-25",
+          "status": "answered",
+          "retrieved": [
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "ridge-station.md",
+              "Sampling"
+            ]
+          ],
+          "answer": "Radio silence lasting 18 minutes triggers a runner dispatch.",
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 1,
+          "references": 1,
+          "supported": 1,
+          "claims": 1,
+          "abstention": null,
+          "retrieval_ms": 151.36216799874092,
+          "end_to_end_ms": 151.63846599898534
+        },
+        {
+          "id": "dev-26",
+          "status": "answered",
+          "retrieved": [
+            [
+              "archive-legacy.md",
+              "Retention"
+            ],
+            [
+              "archive-current.md",
+              "Retention"
+            ],
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ]
+          ],
+          "answer": "The retired archive policy retained acoustic recordings for 30 days. The current archive policy retains acoustic recordings for 90 days.",
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 1,
+          "coverage": 1.0,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": null,
+          "retrieval_ms": 123.54732499807142,
+          "end_to_end_ms": 124.3720829988888
+        },
+        {
+          "id": "dev-27",
+          "status": "abstained",
+          "retrieved": [
+            [
+              "ridge-station.md",
+              "Sampling"
+            ],
+            [
+              "river-station.md",
+              "Sampling"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": null,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "correct": 0,
+          "coverage": 0.0,
+          "valid": 0,
+          "references": 0,
+          "supported": 0,
+          "claims": 0,
+          "abstention": null,
+          "retrieval_ms": 150.48373899844592,
+          "end_to_end_ms": 150.83453899933374
+        },
+        {
+          "id": "dev-28",
+          "status": "abstained",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "radio-plan.md",
+              "Channel"
+            ],
+            [
+              "visitor-guide.md",
+              "Entry"
+            ]
+          ],
+          "answer": null,
+          "recall": null,
+          "precision": null,
+          "mrr": null,
+          "ndcg": null,
+          "correct": 1,
+          "coverage": null,
+          "valid": 0,
+          "references": 0,
+          "supported": 0,
+          "claims": 0,
+          "abstention": 1,
+          "retrieval_ms": 168.91760600265115,
+          "end_to_end_ms": 170.86458800258697
+        },
+        {
+          "id": "dev-29",
+          "status": "answered",
+          "retrieved": [
+            [
+              "ferry-operations.md",
+              "Crossings"
+            ],
+            [
+              "night-survey.md",
+              "Check-in"
+            ],
+            [
+              "incident-log.md",
+              "Instruction handling"
+            ]
+          ],
+          "answer": "The survey ferry departs Cedar Landing at 06:40 on sampling days. The survey ferry carries six sealed crates per crossing.",
+          "recall": null,
+          "precision": null,
+          "mrr": null,
+          "ndcg": null,
+          "correct": 0,
+          "coverage": null,
+          "valid": 2,
+          "references": 2,
+          "supported": 2,
+          "claims": 2,
+          "abstention": 0,
+          "retrieval_ms": 98.28219900009572,
+          "end_to_end_ms": 98.55666600196855
+        }
+      ]
+    }
+  },
+  "peak_parent_rss_kib": 259008
+}

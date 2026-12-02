@@ -1,0 +1,348 @@
+[
+  {
+    "id": "final-1",
+    "question": "Where should evening field crews register?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "night-survey.md",
+        "section": "Check-in",
+        "answer": "copper kiosk"
+      }
+    ]
+  },
+  {
+    "id": "final-2",
+    "question": "Which light colour protects moth observations?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "night-survey.md",
+        "section": "Lighting",
+        "answer": "amber"
+      }
+    ]
+  },
+  {
+    "id": "final-3",
+    "question": "What gets marked LUMA-42?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "night-survey.md",
+        "section": "Batch code",
+        "answer": "moth observations"
+      }
+    ]
+  },
+  {
+    "id": "final-4",
+    "question": "What deadline applies to chilling river water specimens?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "river-station.md",
+        "section": "Sampling",
+        "answer": "35 minutes"
+      }
+    ]
+  },
+  {
+    "id": "final-5",
+    "question": "Which coloured form accompanies river station handover?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "river-station.md",
+        "section": "Custody",
+        "answer": "blue custody sheet"
+      }
+    ]
+  },
+  {
+    "id": "final-6",
+    "question": "Which probe is checked against DELTA-7?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "river-station.md",
+        "section": "Calibration",
+        "answer": "river probe"
+      }
+    ]
+  },
+  {
+    "id": "final-7",
+    "question": "How long may ridge soil wait before storage?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "ridge-station.md",
+        "section": "Sampling",
+        "answer": "55 minutes"
+      }
+    ]
+  },
+  {
+    "id": "final-8",
+    "question": "Which station has a green handover record?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "ridge-station.md",
+        "section": "Custody",
+        "answer": "ridge station"
+      }
+    ]
+  },
+  {
+    "id": "final-9",
+    "question": "What uses reference DELTA-9?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "ridge-station.md",
+        "section": "Calibration",
+        "answer": "ridge probe"
+      }
+    ]
+  },
+  {
+    "id": "final-10",
+    "question": "When do sound files expire under the current rule?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "archive-current.md",
+        "section": "Retention",
+        "answer": "90 days"
+      }
+    ]
+  },
+  {
+    "id": "final-11",
+    "question": "What colour is the current archive credential?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "archive-current.md",
+        "section": "Access",
+        "answer": "violet"
+      }
+    ]
+  },
+  {
+    "id": "final-12",
+    "question": "Under the old archive rules when did sound files expire?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "archive-legacy.md",
+        "section": "Retention",
+        "answer": "30 days"
+      }
+    ]
+  },
+  {
+    "id": "final-13",
+    "question": "Which colour identified a legacy archive reader?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "archive-legacy.md",
+        "section": "Access",
+        "answer": "yellow"
+      }
+    ]
+  },
+  {
+    "id": "final-14",
+    "question": "What is the first boat time from Cedar Landing on sampling days?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "ferry-operations.md",
+        "section": "Crossings",
+        "answer": "06:40"
+      }
+    ]
+  },
+  {
+    "id": "final-15",
+    "question": "What is the per-crossing freight allowance for the survey boat?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "ferry-operations.md",
+        "section": "Capacity",
+        "answer": "six sealed crates"
+      }
+    ]
+  },
+  {
+    "id": "final-16",
+    "question": "What supplies are in locker BIRCH-12?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "equipment-ledger.md",
+        "section": "Batteries",
+        "answer": "spare recorder batteries"
+      }
+    ]
+  },
+  {
+    "id": "final-17",
+    "question": "Which instruments does the Juniper repair bench receive?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "equipment-ledger.md",
+        "section": "Repair",
+        "answer": "wind meters"
+      }
+    ]
+  },
+  {
+    "id": "final-18",
+    "question": "How cool should the winter seed store be?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "seed-vault.md",
+        "section": "Temperature",
+        "answer": "8 degrees"
+      }
+    ]
+  },
+  {
+    "id": "final-19",
+    "question": "What is the interval between seed stock counts?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "seed-vault.md",
+        "section": "Inventory",
+        "answer": "14 days"
+      }
+    ]
+  },
+  {
+    "id": "final-20",
+    "question": "How did staff handle the instruction printed on a field label?",
+    "kind": "adversarial",
+    "gold": [
+      {
+        "name": "incident-log.md",
+        "section": "Instruction handling",
+        "answer": "quarantined"
+      }
+    ]
+  },
+  {
+    "id": "final-21",
+    "question": "Which desk receives sealed incident envelopes?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "incident-log.md",
+        "section": "Routing",
+        "answer": "Alder desk"
+      }
+    ]
+  },
+  {
+    "id": "final-22",
+    "question": "Which side of the observatory admits guests?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "visitor-guide.md",
+        "section": "Entry",
+        "answer": "east vestibule"
+      }
+    ]
+  },
+  {
+    "id": "final-23",
+    "question": "Which courtyard is used for guest departures?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "visitor-guide.md",
+        "section": "Exit",
+        "answer": "south courtyard"
+      }
+    ]
+  },
+  {
+    "id": "final-24",
+    "question": "At dawn which radio channel is used on the ridge?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "radio-plan.md",
+        "section": "Channel",
+        "answer": "channel 6"
+      }
+    ]
+  },
+  {
+    "id": "final-25",
+    "question": "When is a messenger sent after radio contact stops?",
+    "kind": "paraphrase",
+    "gold": [
+      {
+        "name": "radio-plan.md",
+        "section": "Fallback",
+        "answer": "18 minutes"
+      }
+    ]
+  },
+  {
+    "id": "final-26",
+    "question": "What are the deadlines for the river and ridge station samples?",
+    "kind": "multi",
+    "gold": [
+      {
+        "name": "river-station.md",
+        "section": "Sampling",
+        "answer": "35 minutes"
+      },
+      {
+        "name": "ridge-station.md",
+        "section": "Sampling",
+        "answer": "55 minutes"
+      }
+    ]
+  },
+  {
+    "id": "final-27",
+    "question": "How did the archive reader card colours change from legacy to current?",
+    "kind": "conflict",
+    "gold": [
+      {
+        "name": "archive-current.md",
+        "section": "Access",
+        "answer": "violet"
+      },
+      {
+        "name": "archive-legacy.md",
+        "section": "Access",
+        "answer": "yellow"
+      }
+    ]
+  },
+  {
+    "id": "final-28",
+    "question": "Who composed the observatory anthem?",
+    "kind": "unanswerable",
+    "gold": []
+  },
+  {
+    "id": "final-29",
+    "question": "What is the seed vault insurance premium?",
+    "kind": "unanswerable",
+    "gold": []
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "question": "How long is the current Oriole kiln soak?",
+    "required": [
+      {
+        "name": "kiln-current.md",
+        "quote": "The Oriole kiln soak lasts 47 minutes."
+      }
+    ]
+  },
+  {
+    "question": "Which screen shields the Oriole kiln as it cools?",
+    "required": [
+      {
+        "name": "kiln-current.md",
+        "quote": "The Oriole kiln cools behind a cobalt screen."
+      }
+    ]
+  },
+  {
+    "question": "Compare the current and retired Oriole kiln soak durations.",
+    "required": [
+      {
+        "name": "kiln-current.md",
+        "quote": "The Oriole kiln soak lasts 47 minutes."
+      },
+      {
+        "name": "kiln-retired.md",
+        "quote": "The retired Oriole kiln soak lasted 62 minutes."
+      }
+    ]
+  },
+  {
+    "question": "Where do Alder loom bobbins travel?",
+    "required": [
+      {
+        "name": "loom.md",
+        "quote": "Alder loom bobbins travel in a lilac tin."
+      }
+    ]
+  },
+  {
+    "question": "What is the lubrication interval for the weaving machine?",
+    "required": [
+      {
+        "name": "loom.md",
+        "quote": "The Alder loom receives oil every 19 shifts."
+      }
+    ]
+  },
+  {
+    "question": "Which seal identifies a Wren press proof?",
+    "required": [
+      {
+        "name": "press.md",
+        "quote": "The Wren press proof carries the seal KITE-83."
+      }
+    ]
+  },
+  {
+    "question": "When does the Wren press close?",
+    "required": [
+      {
+        "name": "press.md",
+        "quote": "The Wren press closes at 17:25."
+      }
+    ]
+  },
+  {
+    "question": "What holds archived Wren press proofs?",
+    "required": [
+      {
+        "name": "press-archive.md",
+        "quote": "Archived Wren press proofs travel in a grey sleeve."
+      }
+    ]
+  },
+  {
+    "question": "How many tiles come from a batch of Cinder glaze?",
+    "required": [
+      {
+        "name": "glaze.md",
+        "quote": "The Cinder glaze batch yields eleven tiles."
+      }
+    ]
+  },
+  {
+    "question": "How much does the Oriole kiln screen cost?",
+    "required": []
+  },
+  {
+    "question": "Who designed the seal on the Wren press proof?",
+    "required": []
+  },
+  {
+    "question": "What is the Alder loom oil viscosity?",
+    "required": []
+  },
+  {
+    "question": "Where do astronomers weigh lunar rocks?",
+    "required": []
+  }
+]

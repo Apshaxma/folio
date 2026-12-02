@@ -1,0 +1,25 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.0"
+      - run: uv sync --frozen --extra semantic
+      - run: uv run --no-sync ruff check app evaluation scripts tests
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync python -m pytest -q --cov=app --cov-fail-under=85
+      - run: uv run --no-sync python -m evaluation.run dev /tmp/folio-dev.json
+      - run: uv run --no-sync pip-audit --local
+      - run: uv run --no-sync python scripts/scan_secrets.py
+      - run: docker build -t folio .
+      - name: Run the offline container and verify a cited answer
+        run: |
+          cid=$(docker run -d --network none folio sh -ec 'python -m app.cli demo && exec python -m uvicorn app.main:app --host 127.0.0.1')
+          trap 'docker rm -f "$cid" > /dev/null' EXIT
+          docker exec "$cid" python scripts/container_smoke.py

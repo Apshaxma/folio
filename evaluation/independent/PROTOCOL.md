@@ -1,0 +1,7 @@
+# Workshop transfer check
+
+The eight new workshop cards, thirteen prompts and gold sentences are synthetic and authored for this audit. They share no source document with the field manuals. Nine prompts have answers, including one requiring two documents. Three unknowns reuse document vocabulary and one is off-topic. The canteen and courier cards are distractors. Gold includes every allowed sentence and filename. An answer passes only if its cited sentence set matches that gold and every citation binds. For unknowns only explicit abstention passes. This strict proxy suits the extractive provider. It can reject an alternative valid wording.
+
+Score recall and binary nDCG at three on the nine answerable prompts. Each distinct target is in a different one-chunk document. Count relevant excerpts to expose top-three distractors. Time the in-process search once per question/mode, after one unscored warmup per mode. Rotate mode order by question. Report measured results for both profiles.
+
+Freeze these cards, labels and scorer before changing application code. Make one answer-selector experiment using development evidence only. Use inverse sentence frequency to discount common topic words and penalize missing query terms. Retain it only if default dense unknown abstention improves on fieldnotes dev and total dev answer passes do not fall on either embedding profile. Otherwise restore the original selector. Inspect workshop results only after making this decision. No prompt, model, ranking or threshold search.
